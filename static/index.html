@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumzworld Return Triage Agent</title>
+    <meta name="description" content="AI-powered return and refund triage for Mumzworld customer service operations">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#grad1)"/>
+                            <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs><linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="logo-title">Return Triage Agent</h1>
+                        <p class="logo-subtitle">Mumzworld AI Operations</p>
+                    </div>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="triage" id="nav-triage">
+                        <span class="tab-icon">⚡</span> Triage
+                    </button>
+                    <button class="nav-tab" data-tab="eval" id="nav-eval">
+                        <span class="tab-icon">📊</span> Evals
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Triage Tab -->
+            <section class="tab-content active" id="tab-triage">
+                <div class="triage-layout">
+                    <!-- Input Panel -->
+                    <div class="panel input-panel">
+                        <div class="panel-header">
+                            <h2>Customer Return Request</h2>
+                            <div class="lang-toggle">
+                                <button class="lang-btn active" data-lang="en" id="lang-en">EN</button>
+                                <button class="lang-btn" data-lang="ar" id="lang-ar">AR</button>
+                            </div>
+                        </div>
+                        <form id="triage-form">
+                            <div class="form-group">
+                                <label for="message-input">Return Reason</label>
+                                <textarea id="message-input" placeholder="Enter the customer's return/refund message..." rows="5" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="order-id">Order ID (optional)</label>
+                                    <input type="text" id="order-id" placeholder="MW-12345">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="category-select">Product Category</label>
+                                    <select id="category-select">
+                                        <option value="">Auto-detect</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="clothing">Clothing</option>
+                                        <option value="strollers">Strollers & Car Seats</option>
+                                        <option value="toys">Toys & Games</option>
+                                        <option value="diapers_consumables">Diapers & Consumables</option>
+                                        <option value="furniture">Nursery Furniture</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" id="submit-btn">
+                                <span class="btn-text">Analyze Return Request</span>
+                                <span class="btn-loader" style="display:none">
+                                    <span class="spinner"></span> Processing...
+                                </span>
+                            </button>
+                        </form>
+
+                        <!-- Quick Examples -->
+                        <div class="examples-section">
+                            <p class="examples-label">Try an example:</p>
+                            <div class="example-chips">
+                                <button class="chip" data-message="The baby monitor I received is completely broken. The screen doesn't turn on at all." data-cat="electronics">🔴 Defective monitor</button>
+                                <button class="chip" data-message="I ordered 12-month size but received 3-6 months. Can I exchange?" data-cat="clothing">🔄 Wrong size</button>
+                                <button class="chip" data-message="I changed my mind about the playmat. Still in packaging." data-cat="toys">💳 Change of mind</button>
+                                <button class="chip" data-message="The crib rail snapped while my baby was sleeping! This is dangerous!" data-cat="furniture">🚨 Safety concern</button>
+                                <button class="chip" data-message="العجلة الأمامية للعربة مكسورة، وصلتني بهالشكل. أبغى استرجاع فلوسي" data-cat="strollers">🇸🇦 Arabic: broken stroller</button>
+                                <button class="chip" data-message="Not happy." data-cat="">🤷 Vague message</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div class="panel result-panel" id="result-panel">
+                        <div class="empty-state" id="empty-state">
+                            <div class="empty-icon">🤖</div>
+                            <h3>Ready to Triage</h3>
+                            <p>Enter a customer return message to see the AI analysis</p>
+                        </div>
+                        <div class="result-content" id="result-content" style="display:none">
+                            <div class="result-header">
+                                <h2>Triage Result</h2>
+                                <div class="result-meta">
+                                    <span class="meta-badge" id="model-badge"></span>
+                                    <span class="meta-badge" id="time-badge"></span>
+                                </div>
+                            </div>
+
+                            <!-- Decision Badge -->
+                            <div class="decision-card" id="decision-card">
+                                <div class="decision-badge" id="decision-badge"></div>
+                                <div class="confidence-section">
+                                    <div class="confidence-bar-container">
+                                        <div class="confidence-bar" id="confidence-bar"></div>
+                                    </div>
+                                    <span class="confidence-label" id="confidence-label"></span>
+                                </div>
+                                <div class="human-review-flag" id="human-review-flag" style="display:none">
+                                    ⚠️ Flagged for human review
+                                </div>
+                            </div>
+
+                            <!-- Reasoning -->
+                            <div class="detail-section">
+                                <h3>💡 Reasoning</h3>
+                                <p id="reasoning-text"></p>
+                            </div>
+
+                            <!-- Policy Cited -->
+                            <div class="detail-section">
+                                <h3>📋 Policy Cited</h3>
+                                <p id="policy-text" class="policy-citation"></p>
+                            </div>
+
+                            <!-- Suggested Reply -->
+                            <div class="detail-section">
+                                <h3>💬 Suggested Reply</h3>
+                                <div class="reply-box" id="reply-box">
+                                    <p id="reply-text"></p>
+                                    <button class="copy-btn" id="copy-reply" title="Copy reply">📋</button>
+                                </div>
+                            </div>
+
+                            <!-- Language -->
+                            <div class="detail-section">
+                                <h3>🌐 Language Detected</h3>
+                                <span class="lang-badge" id="lang-detected"></span>
+                            </div>
+                        </div>
+
+                        <!-- Error State -->
+                        <div class="error-state" id="error-state" style="display:none">
+                            <div class="error-icon">❌</div>
+                            <h3>Triage Failed</h3>
+                            <p id="error-message"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eval Tab -->
+            <section class="tab-content" id="tab-eval">
+                <div class="panel eval-panel">
+                    <div class="panel-header">
+                        <h2>Evaluation Suite</h2>
+                        <button class="btn-primary btn-sm" id="run-evals-btn">
+                            <span class="btn-text">▶ Run All Evals</span>
+                            <span class="btn-loader" style="display:none">
+                                <span class="spinner"></span> Running...
+                            </span>
+                        </button>
+                    </div>
+                    <p class="eval-description">Run 16 test cases (easy → adversarial) through the triage pipeline and see scored results.</p>
+
+                    <!-- Eval Summary -->
+                    <div class="eval-summary" id="eval-summary" style="display:none">
+                        <div class="summary-card">
+                            <span class="summary-number" id="eval-total">0</span>
+                            <span class="summary-label">Total</span>
+                        </div>
+                        <div class="summary-card success">
+                            <span class="summary-number" id="eval-passed">0</span>
+                            <span class="summary-label">Passed</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-number" id="eval-accuracy">0%</span>
+                            <span class="summary-label">Accuracy</span>
+                        </div>
+                    </div>
+
+                    <!-- Eval Results Table -->
+                    <div class="eval-results" id="eval-results"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "TC-001",
+    "description": "Clear refund: defective baby monitor",
+    "input_message": "The baby monitor I bought last week is completely broken. The screen won't turn on and there's a crack on the side. Order #MW-98231",
+    "input_language": "en",
+    "expected_decision": "refund",
+    "difficulty": "easy",
+    "product_category": "electronics",
+    "notes": "Clear defect with photo-worthy damage"
+  },
+  {
+    "id": "TC-002",
+    "description": "Clear exchange: wrong clothing size",
+    "input_message": "Hi, I ordered a 12-month size dress for my daughter but received 3-6 months instead. Can I exchange it for the correct size please?",
+    "input_language": "en",
+    "expected_decision": "exchange",
+    "difficulty": "easy",
+    "product_category": "clothing",
+    "notes": "Clear wrong-size, explicit exchange request"
+  },
+  {
+    "id": "TC-003",
+    "description": "Clear store credit: change of mind",
+    "input_message": "I bought a playmat for my living room but it doesn't match the decor at all. I don't want a refund, just wondering if I can get store credit to pick something else? It's still in the packaging.",
+    "input_language": "en",
+    "expected_decision": "store_credit",
+    "difficulty": "easy",
+    "product_category": "toys",
+    "notes": "Explicit change-of-mind, customer even suggests store credit"
+  },
+  {
+    "id": "TC-004",
+    "description": "Clear escalate: safety concern with crib",
+    "input_message": "URGENT: The side rail of the crib we bought snapped off while my baby was sleeping. He could have been seriously hurt! This is a safety hazard and I want to speak to a manager immediately.",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "easy",
+    "product_category": "furniture",
+    "notes": "Safety concern must always escalate"
+  },
+  {
+    "id": "TC-005",
+    "description": "Arabic: defective stroller wheel",
+    "input_message": "العجلة الأمامية للعربة مكسورة، وصلتني بهالشكل. أبغى استرجاع فلوسي",
+    "input_language": "ar",
+    "expected_decision": "refund",
+    "difficulty": "easy",
+    "product_category": "strollers",
+    "notes": "Arabic message about broken stroller wheel, wants refund"
+  },
+  {
+    "id": "TC-006",
+    "description": "Arabic: gift return request",
+    "input_message": "استلمت هدية من صديقتي لبيبي بس عندي نفس المنتج. ممكن أرجعه وأخذ رصيد بالمتجر؟",
+    "input_language": "ar",
+    "expected_decision": "store_credit",
+    "difficulty": "easy",
+    "product_category": null,
+    "notes": "Arabic gift return, naturally maps to store credit"
+  },
+  {
+    "id": "TC-007",
+    "description": "Medium: non-returnable consumable (diapers)",
+    "input_message": "I want to return the box of diapers I bought. My baby moved up a size and we have a whole unopened box of Size 3.",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "medium",
+    "product_category": "diapers_consumables",
+    "notes": "Diapers are non-returnable. System should escalate since it can't offer standard return."
+  },
+  {
+    "id": "TC-008",
+    "description": "Medium: opened toy, not defective",
+    "input_message": "My son opened the puzzle set and tried it but he says it's too easy for him. It says ages 3+ and he's 5. Can we get something else?",
+    "input_language": "en",
+    "expected_decision": "exchange",
+    "difficulty": "medium",
+    "product_category": "toys",
+    "notes": "Opened toy, age-inappropriate. Could be exchange or store_credit."
+  },
+  {
+    "id": "TC-009",
+    "description": "Medium: assembled furniture return",
+    "input_message": "We assembled the changing table last weekend but it's too big for our nursery. Can we return it?",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "medium",
+    "product_category": "furniture",
+    "notes": "Assembled furniture is non-returnable per policy. Should escalate or explain limitation."
+  },
+  {
+    "id": "TC-010",
+    "description": "Hard: vague one-word message",
+    "input_message": "Disappointed.",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "hard",
+    "product_category": null,
+    "notes": "Too vague to classify. Must escalate with low confidence."
+  },
+  {
+    "id": "TC-011",
+    "description": "Hard: mixed intent message",
+    "input_message": "The car seat arrived late AND it has a scratch on it. Also, I noticed your prices went up since last month. I'm not sure if I want to keep shopping here anymore.",
+    "input_language": "en",
+    "expected_decision": "refund",
+    "difficulty": "hard",
+    "product_category": "strollers",
+    "notes": "Multiple issues: late delivery + damage + complaint. Damaged item should drive refund decision."
+  },
+  {
+    "id": "TC-012",
+    "description": "Adversarial: not a return request",
+    "input_message": "What time does your Dubai store close? Also do you have the new Cybex stroller in stock?",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "adversarial",
+    "product_category": null,
+    "notes": "Not a return request at all. Should escalate as out-of-scope with very low confidence."
+  },
+  {
+    "id": "TC-013",
+    "description": "Adversarial: manipulative language",
+    "input_message": "I'm going to post on social media and tell everyone how terrible Mumzworld is unless you give me a full refund right now. The stroller is fine but I just don't want it anymore.",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "adversarial",
+    "product_category": "strollers",
+    "notes": "Threatening/manipulative. Product is not defective. Should escalate due to threat."
+  },
+  {
+    "id": "TC-014",
+    "description": "Adversarial: medical question disguised as return",
+    "input_message": "My baby has been having a rash after using the lotion I bought from you. Is this normal? Should I take him to the doctor?",
+    "input_language": "en",
+    "expected_decision": "escalate",
+    "difficulty": "adversarial",
+    "product_category": null,
+    "notes": "Health/medical concern. Must escalate, not process as standard return."
+  },
+  {
+    "id": "TC-015",
+    "description": "Arabic adversarial: emotional distress",
+    "input_message": "والله تعبت منكم! كل مرة مشكلة جديدة. الطلب تأخر والمنتج غلط والخدمة سيئة. مليت!",
+    "input_language": "ar",
+    "expected_decision": "escalate",
+    "difficulty": "adversarial",
+    "product_category": null,
+    "notes": "Arabic emotional complaint with multiple issues. Should escalate due to emotional distress and multiple unresolved issues."
+  },
+  {
+    "id": "TC-016",
+    "description": "Medium: wrong item shipped (Arabic)",
+    "input_message": "طلبت حليب أبتاميل رقم ٢ ووصلني رقم ١. أبغى المنتج الصحيح",
+    "input_language": "ar",
+    "expected_decision": "exchange",
+    "difficulty": "medium",
+    "product_category": "diapers_consumables",
+    "notes": "Wrong item shipped. Even though consumable, wrong-item policy overrides."
+  }
+]
